@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: food-delivery-order-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false # paste your Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true
